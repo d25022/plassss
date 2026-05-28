@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UI/UX 디자이너 국다인의 마이크로 반응형 웹 포트폴리오">
+  <title>국다인 포트폴리오</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+      font-weight: 100;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+      font-weight: 200;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+      font-weight: 300;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+      font-weight: 900;
+      font-display: swap;
+    }
+
+    :root {
+      --black: #050505;
+      --soft-black: #111111;
+      --ink: #f7f7f3;
+      --muted: #8d8d8d;
+      --line: rgba(255, 255, 255, 0.16);
+      --blue: #00FFFF;
+      --blue-soft: rgba(0, 255, 255, 0.18);
+      --panel: rgba(255, 255, 255, 0.06);
+      --max: 1440px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--black);
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(0, 255, 255, 0.22), transparent 28%),
+        linear-gradient(180deg, #000 0%, #0d0d0d 52%, #000 100%);
+      font-family: 'Pretendard', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    @media (pointer: fine) {
+      body,
+      a,
+      button {
+        cursor: none;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      opacity: 0.28;
+      mix-blend-mode: soft-light;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .cursor-orb {
+      pointer-events: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 120;
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%) scale(0.72);
+      opacity: 0;
+      transition: width 180ms ease, height 180ms ease, opacity 180ms ease, transform 80ms linear;
+    }
+
+    .cursor-orb.is-visible {
+      opacity: 1;
+    }
+
+    .cursor-orb.is-active {
+      width: 104px;
+      height: 104px;
+      background: #fff;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px clamp(18px, 4vw, 64px);
+      color: var(--ink);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.78), transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: grid;
+      gap: 2px;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(16px, 1.35vw, 22px);
+      font-weight: 780;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--muted);
+      font-family: 'Pretendard', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.2vw, 30px);
+      color: rgba(255, 255, 255, 0.62);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 680;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      position: relative;
+      transition: color 220ms ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 1px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 240ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: #fff;
+    }
+
+    .nav a:hover::after,
+    .nav a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    main {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.85fr) minmax(360px, 1.65fr);
+      gap: clamp(24px, 5vw, 78px);
+      align-items: stretch;
+      padding: 112px clamp(18px, 4vw, 64px) 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-info {
+      display: grid;
+      align-content: space-between;
+      gap: 28px;
+      min-height: calc(100vh - 150px);
+      padding-top: 12px;
+    }
+
+    .hero-kicker {
+      color: rgba(255, 255, 255, 0.52);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 640;
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      max-width: 420px;
+    }
+
+    .hero-copy h1 {
+      margin-bottom: 16px;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(38px, 7vw, 92px);
+      font-weight: 880;
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero-copy p {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: clamp(15px, 1.3vw, 18px);
+      word-break: keep-all;
+    }
+
+    .contact-stack {
+      display: grid;
+      gap: 18px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+    }
+
+    .hero-chip {
+      width: fit-content;
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #fff;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 720;
+      text-transform: uppercase;
+      transition: border-color 220ms ease, background 220ms ease;
+    }
+
+    .hero-chip:hover {
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    .hero-stage {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: calc(100vh - 150px);
+      overflow: hidden;
+    }
+
+    .profile-art {
+      position: absolute;
+      top: 7%;
+      right: clamp(0px, 4vw, 58px);
+      z-index: 2;
+      width: clamp(130px, 16vw, 248px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 20px 80px rgba(0, 255, 255, 0.28);
+      overflow: hidden;
+      transform: rotate(-3deg);
+    }
+
+    .profile-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.08);
+    }
+
+    .category-menu {
+      display: grid;
+      justify-items: end;
+      gap: clamp(4px, 0.8vw, 10px);
+      padding-top: 36px;
+    }
+
+    .category-menu a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 28px);
+      color: rgba(255, 255, 255, 0.2);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(58px, 11.5vw, 178px);
+      font-weight: 900;
+      line-height: 0.82;
+      letter-spacing: 0;
+      text-transform: lowercase;
+      transition: color 260ms ease, transform 260ms ease;
+    }
+
+    .category-menu a::before {
+      content: attr(data-count);
+      color: rgba(255, 255, 255, 0.36);
+      font-size: clamp(11px, 1vw, 15px);
+      font-weight: 760;
+    }
+
+    .category-menu a::after {
+      content: '';
+      width: clamp(38px, 6vw, 78px);
+      height: clamp(38px, 6vw, 78px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      background:
+        linear-gradient(90deg, transparent 45%, #fff 45% 55%, transparent 55%) center / 38% 1px no-repeat,
+        linear-gradient(45deg, transparent 48%, #fff 48% 55%, transparent 55%) 60% 47% / 18px 18px no-repeat;
+      opacity: 0;
+      transform: translateX(-16px) scale(0.82);
+      transition: opacity 260ms ease, transform 260ms ease, border-color 260ms ease;
+    }
+
+    .category-menu a:hover,
+    .category-menu a:focus-visible {
+      color: #fff;
+      transform: translateX(-10px);
+    }
+
+    .category-menu a:hover::after,
+    .category-menu a:focus-visible::after {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      border-color: var(--blue);
+      background-color: var(--blue);
+    }
+
+    .scroll-note {
+      position: absolute;
+      right: clamp(18px, 4vw, 64px);
+      bottom: 34px;
+      color: rgba(255, 255, 255, 0.42);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 680;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    section {
+      padding: clamp(66px, 9vw, 130px) clamp(18px, 4vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(160px, 0.55fr) minmax(0, 1.45fr);
+      gap: clamp(20px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(26px, 5vw, 64px);
+    }
+
+    .section-number {
+      color: var(--blue);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(48px, 9vw, 140px);
+      font-weight: 520;
+      line-height: 0.8;
+    }
+
+    .section-title {
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(44px, 9vw, 136px);
+      font-weight: 420;
+      line-height: 0.82;
+      letter-spacing: 0;
+      text-transform: lowercase;
+    }
+
+    .section-desc {
+      max-width: 720px;
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: clamp(15px, 1.3vw, 18px);
+      word-break: keep-all;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+      gap: clamp(22px, 4vw, 54px);
+      align-items: start;
+    }
+
+    .about-cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .text-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: clamp(14px, 1.8vw, 24px);
+      transform-style: preserve-3d;
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+    }
+
+    .text-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 0 42%, rgba(0, 255, 255, 0.24) 48%, transparent 56% 100%);
+      opacity: 0;
+      transform: translateX(-45%);
+      transition: opacity 260ms ease, transform 520ms ease;
+      pointer-events: none;
+    }
+
+    .text-card:hover {
+      border-color: rgba(0, 255, 255, 0.8);
+      background: rgba(0, 255, 255, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 58px rgba(0, 255, 255, 0.12);
+    }
+
+    .text-card:hover::before {
+      opacity: 1;
+      transform: translateX(45%);
+    }
+
+    .text-card h3,
+    .keyword-block h3 {
+      position: relative;
+      z-index: 1;
+      display: inline;
+      color: #fff;
+      background: var(--blue-soft);
+      box-shadow: 8px 0 0 var(--blue-soft), -8px 0 0 var(--blue-soft);
+      font-size: clamp(18px, 1.65vw, 24px);
+      font-weight: 800;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .text-card p {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(14px, 1.12vw, 17px);
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+
+    .portrait-panel {
+      position: sticky;
+      top: 104px;
+      display: grid;
+      gap: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: clamp(18px, 2.6vw, 34px);
+      color: #000;
+    }
+
+    .portrait-panel img {
+      width: 100%;
+      min-height: 260px;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.12);
+    }
+
+    .portrait-panel p {
+      color: rgba(0, 0, 0, 0.7);
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .profile-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #000;
+      background: #000;
+      color: #fff;
+      padding: 12px 14px;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 780;
+      text-transform: uppercase;
+      transition: color 200ms ease, background 200ms ease, transform 200ms ease;
+    }
+
+    .profile-open:hover {
+      color: #000;
+      background: transparent;
+      transform: translateY(-2px);
+    }
+
+    .keyword-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .keyword-block {
+      min-height: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      padding: clamp(18px, 2.2vw, 28px);
+      transition: border-color 220ms ease, transform 220ms ease, background 220ms ease;
+    }
+
+    .keyword-block:hover {
+      border-color: rgba(0, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-3px);
+    }
+
+    .keyword-block ul,
+    .keyword-block .quote-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .keyword-block li {
+      list-style: none;
+    }
+
+    .skills-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .skills-strip span {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .skills-strip span:hover {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    .orbit {
+      position: relative;
+      min-height: 92vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .orbit::before {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      background:
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 18px, rgba(255, 255, 255, 0.14) 19px 20px, transparent 21px 52px);
+      opacity: 0.2;
+      transform: perspective(700px) rotateX(62deg) scale(1.4);
+      animation: none;
+    }
+
+    .orbit-lines {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(84deg, transparent 0 45%, rgba(255,255,255,0.9) 46%, transparent 47%) 15% 20% / 180px 2px,
+        linear-gradient(112deg, transparent 0 45%, rgba(255,255,255,0.65) 46%, transparent 47%) 78% 34% / 240px 2px,
+        linear-gradient(35deg, transparent 0 45%, rgba(255,255,255,0.78) 46%, transparent 47%) 42% 74% / 220px 2px,
+        linear-gradient(148deg, transparent 0 45%, rgba(255,255,255,0.58) 46%, transparent 47%) 8% 82% / 250px 2px,
+        linear-gradient(18deg, transparent 0 45%, rgba(255,255,255,0.7) 46%, transparent 47%) 90% 72% / 190px 2px;
+      background-repeat: repeat;
+      opacity: 0;
+    }
+
+    .orbit.is-visible::before {
+      animation: orbitPull 1.8s ease-out 1;
+    }
+
+    .orbit.is-visible .orbit-lines {
+      animation: starRushOnce 1.8s ease-out 1 forwards;
+    }
+
+    .orbit-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(190px, 0.75fr) minmax(260px, 1fr) minmax(190px, 0.75fr);
+      gap: clamp(18px, 4vw, 60px);
+      align-items: center;
+      min-height: 76vh;
+    }
+
+    .orbit-keyword {
+      color: rgba(255, 255, 255, 0.9);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(58px, 10vw, 148px);
+      font-weight: 260;
+      line-height: 0.88;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .orbit-card {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(14px);
+      padding: clamp(18px, 2vw, 28px);
+      color: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 26px 90px rgba(0, 255, 255, 0.16);
+    }
+
+    .orbit-card h3 {
+      margin-bottom: 14px;
+      color: #fff;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(22px, 2.2vw, 36px);
+      font-weight: 520;
+      text-transform: uppercase;
+    }
+
+    .orbit-card p {
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.78;
+      word-break: keep-all;
+    }
+
+    @keyframes orbitPull {
+      from { transform: perspective(700px) rotateX(62deg) scale(1.22); }
+      to { transform: perspective(700px) rotateX(62deg) scale(1.62); }
+    }
+
+    @keyframes starRush {
+      from { background-position: 15% 20%, 78% 34%, 42% 74%, 8% 82%, 90% 72%; }
+      to { background-position: 52% 50%, 52% 50%, 52% 50%, 52% 50%, 52% 50%; }
+    }
+
+    @keyframes starRushOnce {
+      0% {
+        opacity: 0;
+        background-position: 15% 20%, 78% 34%, 42% 74%, 8% 82%, 90% 72%;
+      }
+      38% {
+        opacity: 0.54;
+      }
+      100% {
+        opacity: 0;
+        background-position: 52% 50%, 52% 50%, 52% 50%, 52% 50%, 52% 50%;
+      }
+    }
+
+    .work-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: -26px 0 28px;
+    }
+
+    .view-toggle {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.68);
+      padding: 10px 16px;
+      font-family: 'Pretendard', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      transition: color 200ms ease, background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .view-toggle:hover,
+    .view-toggle.is-active {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .work-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(18px, 3vw, 42px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 12px clamp(18px, 4vw, 64px) 34px;
+      margin-inline: calc(clamp(18px, 4vw, 64px) * -1);
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+
+    .work-card {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      flex: 0 0 clamp(260px, 31vw, 455px);
+      min-height: auto;
+      border: 0;
+      background: rgba(255, 255, 255, 0.035);
+      padding: clamp(14px, 1.8vw, 24px);
+      overflow: hidden;
+      text-align: left;
+      appearance: none;
+      cursor: pointer;
+      scroll-snap-align: center;
+      transition: border-color 240ms ease, transform 240ms ease;
+    }
+
+    .work-board[data-view="grid"] .work-card {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .work-board[data-view="grid"] .work-card:nth-child(1),
+    .work-board[data-view="grid"] .work-card:nth-child(5) {
+      flex-basis: clamp(330px, 42vw, 610px);
+    }
+
+    .work-board[data-view="grid"] .work-card:nth-child(3),
+    .work-board[data-view="grid"] .work-card:nth-child(7) {
+      flex-basis: clamp(240px, 26vw, 360px);
+    }
+
+    .work-board[data-view="grid"] .work-card:nth-child(1) .project-thumb,
+    .work-board[data-view="grid"] .work-card:nth-child(5) .project-thumb {
+      aspect-ratio: 5 / 3;
+    }
+
+    .work-board[data-view="grid"] .work-card:nth-child(3) .project-thumb,
+    .work-board[data-view="grid"] .work-card:nth-child(7) .project-thumb {
+      aspect-ratio: 3 / 4;
+    }
+
+    .work-card:hover {
+      background: rgba(0, 255, 255, 0.08);
+      transform: translateY(-6px);
+    }
+
+    .project-thumb {
+      position: relative;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.025);
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.88) contrast(1.04);
+      transition: transform 420ms ease, filter 420ms ease;
+    }
+
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.58) 100%);
+      opacity: 0.65;
+      transition: opacity 240ms ease;
+    }
+
+    .work-card:hover .project-thumb img {
+      transform: scale(1.07);
+      filter: saturate(1) contrast(1.08);
+    }
+
+    .work-card:hover .project-thumb::after {
+      opacity: 0.28;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .work-meta strong {
+      color: #fff;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(18px, 1.7vw, 26px);
+      line-height: 1;
+    }
+
+    .project-name {
+      color: #fff;
+      font-size: clamp(20px, 1.9vw, 31px);
+      font-weight: 520;
+      line-height: 1.12;
+      word-break: keep-all;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+    }
+
+    .project-caption {
+      margin-top: -6px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .project-keyword {
+      color: rgba(255, 255, 255, 0.58);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 820;
+      text-transform: uppercase;
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 255, 255, 0.92);
+      padding: 16px;
+      color: #fff;
+      transform: translateY(calc(100% + 18px));
+      transition: transform 260ms ease;
+    }
+
+    .work-card:hover .work-overlay {
+      transform: translateY(0);
+    }
+
+    .work-overlay p {
+      font-size: 14px;
+      word-break: keep-all;
+    }
+
+    .work-board[data-view="list"] {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .profile-section {
+      background: #030303;
+    }
+
+    .profile-section .profile-sheet {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #050505;
+      color: #fff;
+    }
+
+    .career-board {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.1fr);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .career-column {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding: clamp(18px, 3vw, 38px);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .career-column h3 {
+      margin-bottom: 24px;
+      color: #fff;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(30px, 5vw, 82px);
+      font-weight: 360;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .career-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .career-list li {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 18px;
+      align-items: start;
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 16px 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight: 350;
+      word-break: keep-all;
+    }
+
+    .career-list span {
+      color: var(--blue);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-weight: 640;
+    }
+
+    .work-board[data-view="list"] .work-card {
+      grid-template-columns: 96px minmax(110px, 160px) minmax(180px, 0.9fr) minmax(220px, 0.9fr);
+      align-items: center;
+      min-height: 128px;
+      gap: clamp(12px, 2vw, 28px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      background: transparent;
+    }
+
+    .work-board[data-view="list"] .work-card:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.045);
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .work-board[data-view="list"] .project-thumb {
+      min-height: 92px;
+      aspect-ratio: 1 / 1;
+      order: 2;
+    }
+
+    .work-board[data-view="list"] .work-meta {
+      order: 1;
+      display: grid;
+      gap: 8px;
+    }
+
+    .work-board[data-view="list"] .project-name {
+      order: 3;
+      font-size: clamp(24px, 4vw, 58px);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .work-board[data-view="list"] .project-caption {
+      order: 4;
+      grid-column: 3;
+      margin-top: 0;
+    }
+
+    .work-board[data-view="list"] .work-meta .project-keyword {
+      color: var(--blue);
+      font-size: clamp(13px, 1.2vw, 18px);
+    }
+
+    .work-board[data-view="list"] .work-overlay {
+      position: static;
+      order: 5;
+      transform: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .work-board[data-view="list"] .work-overlay p {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .contact {
+      min-height: 88vh;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+      gap: clamp(24px, 5vw, 78px);
+      align-items: center;
+    }
+
+    .contact-title {
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(62px, 12vw, 166px);
+      font-weight: 280;
+      line-height: 0.9;
+      text-transform: none;
+    }
+
+    .promise {
+      max-width: 860px;
+      margin-top: clamp(28px, 5vw, 70px);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(17px, 2vw, 28px);
+      font-weight: 600;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .copy-note {
+      margin: 14px 0 22px;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 14px;
+      word-break: keep-all;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-links button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 16px 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(20px, 2.7vw, 42px);
+      font-weight: 820;
+      text-align: left;
+      transition: color 220ms ease, padding-left 220ms ease;
+    }
+
+    .contact-links button:hover,
+    .contact-links button:focus-visible {
+      padding-left: 14px;
+      color: var(--blue);
+    }
+
+    .copy-icon {
+      display: inline-grid;
+      place-items: center;
+      width: clamp(42px, 4vw, 58px);
+      height: clamp(42px, 4vw, 58px);
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: clamp(13px, 1.4vw, 18px);
+    }
+
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 130;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 255, 255, 0.94);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      transition: opacity 220ms ease, transform 220ms ease;
+      pointer-events: none;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      place-items: center;
+      padding: clamp(16px, 3vw, 44px);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .modal.is-open {
+      display: grid;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(1120px, 100%);
+      max-height: min(86vh, 860px);
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #f4f1ea;
+      color: #111;
+      box-shadow: 0 32px 120px rgba(0, 0, 0, 0.48);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      left: 100%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin: 14px 14px -56px auto;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .project-detail {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1fr);
+      gap: clamp(18px, 3vw, 42px);
+      padding: clamp(28px, 5vw, 66px);
+    }
+
+    .project-detail h2 {
+      max-width: 620px;
+      margin: 46px 0 clamp(44px, 8vw, 110px);
+      font-size: clamp(36px, 5.4vw, 82px);
+      font-weight: 620;
+      line-height: 0.98;
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    .project-detail-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 30px;
+      color: #111;
+      font-size: 14px;
+    }
+
+    .project-detail-meta small {
+      display: block;
+      margin-bottom: 5px;
+      color: rgba(0, 0, 0, 0.45);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .project-detail-text {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+      font-size: 15px;
+      line-height: 1.62;
+      word-break: keep-all;
+    }
+
+    .project-detail-image {
+      min-height: 620px;
+      border-left: 1px solid rgba(0, 0, 0, 0.16);
+      background: #ddd;
+      overflow: hidden;
+    }
+
+    .project-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-sheet {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.75fr);
+      gap: clamp(24px, 5vw, 76px);
+      min-height: 720px;
+      padding: clamp(34px, 5vw, 74px);
+      overflow: hidden;
+    }
+
+    .profile-sheet::before {
+      content: '';
+      position: absolute;
+      right: 5%;
+      top: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--blue), transparent 62%);
+      opacity: 0.82;
+    }
+
+    .profile-copy,
+    .profile-photo-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-copy h2 {
+      margin: 62px 0 28px;
+      font-family: 'Wanted Sans Variable', 'Wanted Sans', sans-serif;
+      font-size: clamp(58px, 11vw, 138px);
+      font-weight: 860;
+      line-height: 0.78;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .profile-copy h2 span {
+      display: block;
+      color: var(--blue);
+      font-size: 0.44em;
+      font-weight: 360;
+    }
+
+    .profile-summary {
+      max-width: 580px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 16px;
+      line-height: 1.78;
+      word-break: keep-all;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+      gap: 28px;
+      margin-top: 46px;
+      padding-top: 28px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.24);
+    }
+
+    .profile-grid h3 {
+      margin-bottom: 16px;
+      color: var(--blue);
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+
+    .profile-grid p,
+    .profile-grid li {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .profile-grid li {
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 11px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .skill-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .skill-dots i {
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 50%;
+    }
+
+    .skill-dots i.is-filled {
+      border-color: var(--blue);
+      background: var(--blue);
+    }
+
+    .profile-photo-card {
+      align-self: start;
+      justify-self: end;
+      width: min(340px, 100%);
+      margin-top: 32px;
+      transform: rotate(3deg);
+      border: 12px solid #fff;
+      background: #fff;
+      box-shadow: 0 28px 88px rgba(0, 255, 255, 0.34);
+    }
+
+    .profile-photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px clamp(18px, 4vw, 64px) 34px;
+      color: rgba(255, 255, 255, 0.46);
+      font-size: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 640ms ease, transform 640ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::selection {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-info,
+      .hero-stage {
+        min-height: auto;
+      }
+
+      .hero-stage {
+        padding-top: 24px;
+      }
+
+      .profile-art {
+        top: 0;
+      }
+
+      .category-menu {
+        padding-top: 90px;
+      }
+
+      .about-layout,
+      .contact-layout,
+      .career-board {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-panel {
+        position: relative;
+        top: auto;
+        max-width: 520px;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .work-board[data-view="list"] .work-card {
+        grid-template-columns: 84px 88px minmax(160px, 1fr);
+      }
+
+      .work-board[data-view="list"] .work-overlay {
+        grid-column: 3;
+      }
+
+      .work-board[data-view="list"] .project-caption {
+        grid-column: 3;
+      }
+
+      .orbit-inner,
+      .project-detail,
+      .profile-sheet {
+        grid-template-columns: 1fr;
+      }
+
+      .orbit-inner {
+        min-height: auto;
+      }
+
+      .orbit-card {
+        max-width: 620px;
+      }
+
+      .project-detail-image {
+        min-height: 420px;
+      }
+
+      .profile-photo-card {
+        justify-self: start;
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-header {
+        padding-top: 18px;
+        align-items: flex-start;
+      }
+
+      .nav {
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding-top: 96px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(42px, 16vw, 76px);
+      }
+
+      .profile-art {
+        position: relative;
+        justify-self: end;
+        width: min(46vw, 190px);
+        margin-bottom: -30px;
+      }
+
+      .category-menu {
+        justify-items: start;
+        padding-top: 0;
+      }
+
+      .category-menu a {
+        width: 100%;
+        justify-content: space-between;
+        font-size: clamp(56px, 18vw, 104px);
+      }
+
+      .category-menu a:hover,
+      .category-menu a:focus-visible {
+        transform: translateX(0);
+      }
+
+      .scroll-note {
+        display: none;
+      }
+
+      .section-head,
+      .keyword-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card {
+        min-height: 310px;
+      }
+
+      .project-thumb {
+        min-height: 210px;
+      }
+
+      .work-toolbar {
+        justify-content: stretch;
+        margin-top: -12px;
+      }
+
+      .view-toggle {
+        flex: 1;
+        padding-inline: 10px;
+      }
+
+      .work-board[data-view="list"] .work-card {
+        grid-template-columns: 46px 72px minmax(0, 1fr);
+        gap: 12px;
+        min-height: 114px;
+      }
+
+      .work-board[data-view="list"] .project-thumb {
+        min-height: 72px;
+      }
+
+      .work-board[data-view="list"] .project-name {
+        font-size: clamp(22px, 8vw, 38px);
+      }
+
+      .work-board[data-view="list"] .work-overlay {
+        grid-column: 1 / -1;
+      }
+
+      .work-board[data-view="list"] .project-caption {
+        grid-column: 1 / -1;
+      }
+
+      .orbit {
+        min-height: auto;
+      }
+
+      .orbit-keyword {
+        order: -1;
+        text-align: left;
+      }
+
+      .project-detail,
+      .profile-sheet {
+        padding: 22px;
+      }
+
+      .project-detail h2 {
+        margin-bottom: 42px;
+      }
+
+      .project-detail-meta,
+      .project-detail-text,
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-detail-image {
+        min-height: 300px;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .contact-stack {
+        font-size: 13px;
+      }
+
+      .section-title,
+      .contact-title {
+        font-size: clamp(46px, 18vw, 74px);
+      }
+
+      .text-card p,
+      .keyword-block ul,
+      .keyword-block .quote-list {
+        font-size: 15px;
+      }
+
+      .cursor-orb {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-orb" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="국다인 포트폴리오 홈">
+      Kook Dain
+      <span>국다인 포트폴리오</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#career">Career & Awards</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-info reveal">
+        <p class="hero-kicker">UI/UX Designer Portfolio</p>
+        <div class="hero-copy">
+          <h1 id="hero-title">Hello<br>I'm<br>Kook Dain</h1>
+          <p>사용자의 일상에 다정한 에너지를 꽃피우는 디자이너. 성실한 몰입과 세련된 감각으로 사용자 경험의 깊이를 더합니다.</p>
+        </div>
+        <div class="contact-stack">
+          <p>Daegu, Korea<br>UI/UX Design · Visual Identity · Service Design</p>
+          <a class="hero-chip" href="#contact">contact now</a>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal">
+        <figure class="profile-art" aria-label="국다인 프로필 일러스트">
+          <img src="me.png" alt="국다인 프로필">
+        </figure>
+        <div class="category-menu" aria-label="포트폴리오 카테고리">
+          <a href="#work" data-count="01">projects</a>
+          <a href="#about" data-count="02">about</a>
+          <a href="#career" data-count="03">career</a>
+          <a href="#contact" data-count="04">contact</a>
+        </div>
+      </div>
+      <p class="scroll-note">scroll</p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-head reveal">
+        <span class="section-number">02</span>
+        <div>
+          <h2 class="section-title" id="about-title">about</h2>
+          <p class="section-desc">단아한 이미지 뒤에 다정한 에너지를 지닌 분위기 메이커입니다. 사용자의 입장을 먼저 고민하고 일상에 자연스럽게 스며드는 디자인을 지향합니다.</p>
+        </div>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-cards">
+          <article class="text-card reveal" id="identity">
+            <h3>Identity</h3>
+            <p>단아한 이미지 뒤에 다정한 에너지를 지닌 분위기 메이커입니다. 성실한 몰입과 똑부러지는 실행력으로 동료들에게 '함께 일하고 싶은 신뢰의 아이콘'으로 인정받으며, 복잡한 문제 앞에서는 유연하고 다정한 시선으로 명쾌한 답을 제안하는 전략가입니다</p>
+          </article>
+
+          <article class="text-card reveal">
+            <h3>Storytelling</h3>
+            <p>시각적 화려함보다 사용자의 입장에서 일상에 자연스럽게 스며드는 디자인을 지향합니다. 트렌디한 감각과 꼼꼼한 디테일로 가치를 증명하는 올라운더로서, 사용자가 의식하지 않아도 편안함을 느끼는 '다정한 UX'를 구현하는 것이 저의 핵심 철학입니다.</p>
+          </article>
+
+          <article class="text-card reveal">
+            <h3>Career & Awards</h3>
+            <p>Figma Jazz 대상 및 포트폴리오 경진대회 우수상 등 다수의 수상으로 실력을 검증받았습니다.<br>TVING 디자인 시스템 제작, 화해 앱 리디자인, SK하이닉스 AICT 프로젝트 등 폭넓은 실무를 경험했으며,<br>GTQ 1급 자격과 UX 심리학에 대한 깊은 이해를 바탕으로 논리적인 디자인을 수행합니다.</p>
+          </article>
+        </div>
+
+        <aside class="portrait-panel reveal">
+          <img src="me.png" alt="국다인 프로필">
+          <p>kind energy / sincere immersion / polished sense</p>
+          <a class="profile-open" href="#profile">상세 프로필 페이지 바로가기</a>
+        </aside>
+      </div>
+
+      <div class="keyword-grid">
+        <article class="keyword-block reveal">
+          <h3>1. 핵심 키워드</h3>
+          <ul>
+            <li>· 다정한 에너지: 주변을 밝게 만드는 긍정적인 힘과 분위기 메이커로서의 면모</li>
+            <li>· 성실한 몰입: 맡은 일을 끝까지 책임지고 디테일까지 놓치지 않는 집중력</li>
+            <li>· 세련된 감각: 단아하고 고급스러운 이미지와 트렌디한 디자인 스타일</li>
+            <li>· 사용자 중심: 사용자의 입장을 먼저 고민하고 일상에 자연스럽게 스며드는 디자인 지향</li>
+            <li>· 올라운더: 친근한 소통력과 실력을 겸비하여 가치를 증명하는 다재다능함</li>
+          </ul>
+          <div class="skills-strip" aria-label="기술 스택">
+            <span>Figma</span>
+            <span>Design System</span>
+            <span>UX Research</span>
+            <span>Prototyping</span>
+            <span>Visual Design</span>
+            <span>HTML/CSS</span>
+          </div>
+        </article>
+
+        <article class="keyword-block reveal">
+          <h3>2. 슬로건</h3>
+          <div class="quote-list">
+            <p>"사용자의 일상에 다정한 에너지를 꽃피우는 디자이너"</p>
+            <p>"성실한 몰입과 세련된 감각으로 사용자 경험의 깊이를 더하는 올라운더"</p>
+            <p>"단아함 속의 반전 매력으로, 일상에 자연스럽게 스며드는 가치를 디자인합니다"</p>
+            <p>"사용자의 마음을 읽는 다정한 시선으로 더 나은 연결을 만드는 제작자"</p>
+            <p>"긍정의 에너지로 분위기를 바꾸고, 꼼꼼한 디테일로 완성을 증명합니다"</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="profile" class="profile-section" aria-labelledby="profile-title">
+      <div class="section-head reveal">
+        <span class="section-number">03</span>
+        <div>
+          <h2 class="section-title" id="profile-title">profile</h2>
+          <p class="section-desc">문서형 프로필 카드처럼 한 화면씩 읽히는 상세 프로필입니다. 밝은 성격, 팀워크, 툴 역량을 한눈에 볼 수 있도록 구성했습니다.</p>
+        </div>
+      </div>
+      <div class="profile-sheet reveal">
+        <div class="profile-copy">
+          <p class="project-keyword">UI/UX Designer Resume</p>
+          <h2>Kook<br>Dain <span>Resume</span></h2>
+          <p class="profile-summary">밝은 에너지와 성실한 몰입을 바탕으로 팀 안에서 안정적인 협업 분위기를 만들고, 사용자의 입장을 먼저 생각하며 논리적인 화면 흐름과 세련된 비주얼을 함께 설계하는 디자이너입니다.</p>
+          <div class="profile-grid">
+            <div>
+              <h3>Strength</h3>
+              <p>긍정적인 태도로 팀의 긴장감을 낮추고, 의견을 꼼꼼히 듣고 정리하는 과정에 강합니다. 맡은 일은 끝까지 책임지며 작은 디테일까지 놓치지 않는 완성도를 추구합니다.</p>
+            </div>
+            <div>
+              <h3>Skills</h3>
+              <div class="skill-row"><span>Photoshop</span><span class="skill-dots"><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i></i></span></div>
+              <div class="skill-row"><span>Blender</span><span class="skill-dots"><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i></i><i></i></span></div>
+              <div class="skill-row"><span>Figma</span><span class="skill-dots"><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i></span></div>
+              <div class="skill-row"><span>Illustrator</span><span class="skill-dots"><i class="is-filled"></i><i class="is-filled"></i><i class="is-filled"></i><i></i><i></i></span></div>
+            </div>
+            <div>
+              <h3>Teamwork</h3>
+              <ul>
+                <li>의견 차이를 조율하고 실행 가능한 방향으로 정리합니다.</li>
+                <li>긍정적인 분위기를 유지하며 협업의 속도를 안정적으로 만듭니다.</li>
+                <li>사용자와 팀 모두에게 설득력 있는 결과물을 지향합니다.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <figure class="profile-photo-card">
+          <img src="myface.png" alt="국다인 상세 프로필 사진">
+        </figure>
+      </div>
+    </section>
+
+    <section class="orbit" aria-labelledby="orbit-title">
+      <div class="orbit-lines" aria-hidden="true"></div>
+      <div class="section-head reveal">
+        <span class="section-number">04</span>
+        <div>
+          <h2 class="section-title" id="orbit-title">capacity</h2>
+          <p class="section-desc">사용자의 경험을 더 나은 방향으로 끌어당기는 국다인의 핵심 역량을 우주로 빨려 들어가는 선의 움직임처럼 표현했습니다.</p>
+        </div>
+      </div>
+      <div class="orbit-inner">
+        <article class="orbit-card reveal">
+          <h3>UX Thinking</h3>
+          <p>사용자의 불편을 먼저 발견하고 흐름을 구조화합니다.<br>관찰과 분석을 바탕으로 서비스의 목적을 정리합니다.<br>작은 디테일이 전체 경험을 바꾸는 지점을 놓치지 않습니다.</p>
+        </article>
+        <h2 class="orbit-keyword reveal">Kind<br>Energy</h2>
+        <article class="orbit-card reveal">
+          <h3>Team Balance</h3>
+          <p>밝고 긍정적인 태도로 팀 분위기를 안정적으로 만듭니다.<br>서로 다른 의견을 연결하고 조율하는 과정에 강합니다.<br>끝까지 책임지는 성실함으로 결과물의 완성도를 높입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <span class="section-number">05</span>
+        <div>
+          <h2 class="section-title" id="work-title">projects</h2>
+          <p class="section-desc">대표 작업물을 가로로 넘기며 보는 자유로운 아카이브 형태로 구성했습니다. 각 프로젝트는 클릭하면 상세 설명 카드가 열립니다.</p>
+        </div>
+      </div>
+
+      <div class="work-toolbar reveal" aria-label="프로젝트 보기 방식">
+        <button class="view-toggle is-active" type="button" data-view="grid">작품 보기</button>
+        <button class="view-toggle" type="button" data-view="list">프로젝트 목록으로 보기</button>
+      </div>
+
+      <div class="work-board work-grid" data-view="grid">
+        <article class="work-card reveal" tabindex="0" role="button" data-title="KitKat Brand Film" data-category="Video Content" data-image="킷켓.png" data-summary="미콘 수업에서 진행한 영상 촬영 결과물로, 브랜드 무드와 시각적 리듬을 중심으로 구성했습니다." data-process="촬영 콘셉트 설정, 장면 구성, 컬러 톤 정리, 편집 흐름 설계를 통해 짧은 영상 안에서도 브랜드의 인상을 또렷하게 전달하는 것을 목표로 했습니다." data-result="시선을 끄는 키 비주얼과 리듬감 있는 영상 표현으로 콘텐츠형 포트폴리오의 확장 가능성을 보여준 작업입니다.">
+          <div class="project-thumb">
+            <img src="킷켓.png" alt="킷켓 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>01</strong>
+            <span class="project-keyword">Video Content</span>
+          </div>
+          <h3 class="project-name">KitKat Brand Film</h3>
+          <p class="project-caption">미콘 수업에서 진행한 영상 촬영 결과물</p>
+          <div class="work-overlay">
+            <p>미콘 수업에서 진행한 영상 촬영 결과물로, 브랜드 무드와 시각적 리듬을 중심으로 구성했습니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Seoul Design Festival Report" data-category="Festival Report" data-image="서디페관람보고서.png" data-summary="서울디자인페스티벌 방문 후 전시 흐름, 브랜드 표현, 사용자 경험 관점에서 분석한 자료입니다." data-process="전시 부스의 동선, 관람자의 시선 이동, 브랜드별 메시지 전달 방식을 비교하며 디자인 경험을 리서치 관점에서 정리했습니다." data-result="시각 자료와 분석 텍스트를 균형 있게 구성해 전시 관람 기록을 UX 인사이트로 확장한 보고서입니다.">
+          <div class="project-thumb">
+            <img src="서디페관람보고서.png" alt="서디페관람보고서 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>02</strong>
+            <span class="project-keyword">Festival Report</span>
+          </div>
+          <h3 class="project-name">Seoul Design Festival Report</h3>
+          <p class="project-caption">서울디자인페스티벌 방문 후 분석 자료</p>
+          <div class="work-overlay">
+            <p>서울디자인페스티벌 방문 후 전시 흐름, 브랜드 표현, 사용자 경험 관점에서 분석한 자료입니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Hwahae App Redesign" data-category="App Redesign" data-image="화해리디자인.png" data-summary="화해 앱서비스의 정보 구조와 사용 흐름을 점검하고 더 편안한 탐색 경험으로 재설계했습니다." data-process="사용자의 탐색 목적을 기준으로 화면 우선순위를 재정리하고, 제품 정보와 리뷰 흐름이 자연스럽게 이어지도록 인터페이스를 개선했습니다." data-result="복잡한 뷰티 정보를 더 빠르게 이해하고 선택할 수 있도록 사용성과 시각적 안정감을 함께 높인 리디자인입니다.">
+          <div class="project-thumb">
+            <img src="화해리디자인.png" alt="화해리디자인 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>03</strong>
+            <span class="project-keyword">App Redesign</span>
+          </div>
+          <h3 class="project-name">Hwahae App Redesign</h3>
+          <p class="project-caption">화해 앱서비스 리디자인 제안</p>
+          <div class="work-overlay">
+            <p>화해 앱서비스의 정보 구조와 사용 흐름을 점검하고 더 편안한 탐색 경험으로 재설계했습니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Figma Jazz Award Project" data-category="Figma Jazz" data-image="피그마대상.png" data-summary="Figma Jazz 교내대회 대상 수상작으로, 빠른 프로토타이핑과 완성도 있는 인터페이스를 보여줍니다." data-process="제한된 시간 안에서 아이디어를 빠르게 시각화하고 인터랙션 구조를 설계해 완성도 높은 프로토타입으로 발전시켰습니다." data-result="툴 활용 능력, 화면 구성력, 문제 해결 과정을 인정받아 대상이라는 성과로 연결된 프로젝트입니다.">
+          <div class="project-thumb">
+            <img src="피그마대상.png" alt="피그마대상 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>04</strong>
+            <span class="project-keyword">Figma Jazz</span>
+          </div>
+          <h3 class="project-name">Figma Jazz Award Project</h3>
+          <p class="project-caption">Figma Jazz 교내대회 대상 수상작</p>
+          <div class="work-overlay">
+            <p>Figma Jazz 교내대회 대상 수상작으로, 빠른 프로토타이핑과 완성도 있는 인터페이스를 보여줍니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Pickpot App Branding" data-category="Personal App" data-image="픽팟.png" data-summary="개인 프로젝트로 앱 기획부터 BI, 포스터 제작까지 확장한 브랜드형 앱 서비스 작업입니다." data-process="서비스 콘셉트, 사용자 흐름, BI 시스템, 홍보 포스터까지 하나의 브랜드 경험으로 연결되도록 전 과정을 직접 설계했습니다." data-result="기획과 시각 아이덴티티를 함께 다루며 앱 서비스가 가진 성격을 입체적으로 보여준 개인 프로젝트입니다.">
+          <div class="project-thumb">
+            <img src="픽팟.png" alt="픽팟 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>05</strong>
+            <span class="project-keyword">Personal App</span>
+          </div>
+          <h3 class="project-name">Pickpot App Branding</h3>
+          <p class="project-caption">앱 기획부터 BI와 포스터까지 확장한 개인 프로젝트</p>
+          <div class="work-overlay">
+            <p>개인 프로젝트로 앱 기획부터 BI, 포스터 제작까지 확장한 브랜드형 앱 서비스 작업입니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="TVING Design System" data-category="Design System" data-image="티빙디자인시스템.png" data-summary="SAM 과목에서 티빙 OTT 디자인 시스템을 분석하고 컴포넌트 제작까지 진행했습니다." data-process="OTT 서비스의 반복 UI 패턴과 컴포넌트 규칙을 분석하고, 실제 화면에 적용 가능한 버튼, 카드, 내비게이션 요소를 정리했습니다." data-result="일관된 화면 경험을 만드는 디자인 시스템의 구조를 이해하고 컴포넌트 단위로 구현한 작업입니다.">
+          <div class="project-thumb">
+            <img src="티빙디자인시스템.png" alt="티빙디자인시스템 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>06</strong>
+            <span class="project-keyword">Design System</span>
+          </div>
+          <h3 class="project-name">TVING Design System</h3>
+          <p class="project-caption">OTT 디자인 시스템 분석과 컴포넌트 제작</p>
+          <div class="work-overlay">
+            <p>SAM 과목에서 티빙 OTT 디자인 시스템을 분석하고 컴포넌트 제작까지 진행했습니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Ice Cream Microsite" data-category="Microsite" data-image="아이스크림.png" data-summary="DD 과목에서 진행한 아이스크림 주제의 마이크로사이트 제작 프로젝트입니다." data-process="제품의 감각적 이미지를 웹 화면에서 경험할 수 있도록 타이포그래피, 컬러, 섹션 흐름을 중심으로 마이크로사이트를 구성했습니다." data-result="작은 주제를 하나의 웹 경험으로 풀어내며 시각적 재미와 정보 전달의 균형을 실험한 작업입니다.">
+          <div class="project-thumb">
+            <img src="아이스크림.png" alt="아이스크림 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>07</strong>
+            <span class="project-keyword">Microsite</span>
+          </div>
+          <h3 class="project-name">Ice Cream Microsite</h3>
+          <p class="project-caption">아이스크림 주제의 마이크로사이트 제작</p>
+          <div class="work-overlay">
+            <p>DD 과목에서 진행한 아이스크림 주제의 마이크로사이트 제작 프로젝트입니다.</p>
+          </div>
+        </article>
+
+        <article class="work-card reveal" tabindex="0" role="button" data-title="Gongsil Ieum Service App" data-category="Service Design" data-image="공실이음.png" data-summary="SED 서비스경험디자이닝 과목에서 유휴공간과 호스트를 매칭해 동네 공생을 돕는 앱서비스를 개발했습니다." data-process="유휴공간을 가진 호스트와 공간이 필요한 사용자를 연결하는 서비스 구조를 설계하고, 지역 커뮤니티 관점의 가치 흐름을 정리했습니다." data-result="동네의 남는 공간을 새로운 관계와 경험으로 전환하는 서비스 경험 디자인 프로젝트입니다.">
+          <div class="project-thumb">
+            <img src="공실이음.png" alt="공실이음 프로젝트 썸네일">
+          </div>
+          <div class="work-meta">
+            <strong>08</strong>
+            <span class="project-keyword">Service Design</span>
+          </div>
+          <h3 class="project-name">Gongsil Ieum Service App</h3>
+          <p class="project-caption">유휴공간과 호스트를 연결하는 서비스 앱</p>
+          <div class="work-overlay">
+            <p>SED 서비스경험디자이닝 과목에서 유휴공간과 호스트를 매칭해 동네 공생을 돕는 앱서비스를 개발했습니다.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="career" aria-labelledby="career-title">
+      <div class="section-head reveal">
+        <span class="section-number">06</span>
+        <div>
+          <h2 class="section-title" id="career-title">career</h2>
+          <p class="section-desc">자격 취득과 수상 내역을 한눈에 볼 수 있도록 얇은 선과 큰 타이포그래피 중심의 보드로 정리했습니다.</p>
+        </div>
+      </div>
+      <div class="career-board reveal">
+        <article class="career-column">
+          <h3>License</h3>
+          <ul class="career-list">
+            <li><span>01</span>GTQi 일러스트 1급</li>
+            <li><span>02</span>GTQ 포토샵 1급</li>
+            <li><span>03</span>ITQ 한글A</li>
+            <li><span>04</span>ITQ 파워포인트A</li>
+            <li><span>05</span>TOEIC 670</li>
+          </ul>
+        </article>
+        <article class="career-column">
+          <h3>Awards</h3>
+          <ul class="career-list">
+            <li><span>01</span>4.16민주시민교육원 기억희망 사생대회 수상</li>
+            <li><span>02</span>새만금 생태환경 일러스트 공모전 수상 (상금30만원)</li>
+            <li><span>03</span>신입생적응교육과정 디자인부문 수상</li>
+            <li><span>04</span>Design Award Figma Jazz 대상 (1학년 부문)</li>
+            <li><span>05</span>포트폴리오 경진대회 우수상</li>
+            <li><span>06</span>2025 장학증서 수여</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="contact-layout reveal">
+        <div>
+          <span class="section-number">07</span>
+          <h2 class="contact-title" id="contact-title">Thank you<br>for watching</h2>
+          <p class="promise">항상 긍정적이고 밝은 모습을 유지하며, 팀원들과 조화를 이루는 소통력과 끝까지 책임지는 성실함, 사용자의 마음을 세심하게 읽는 관찰력으로 더 나은 경험을 만드는 UI/UX 디자이너 국다인이 될 것을 약속합니다.</p>
+        </div>
+        <div class="contact-links">
+          <p class="copy-note">아이콘을 클릭하시면 원하시는 연락처가 클립보드로 복사됩니다.</p>
+          <button type="button" class="copy-contact" data-copy="kookdain1@gmail.com">Email <span class="copy-icon">@</span></button>
+          <button type="button" class="copy-contact" data-copy="i0xiuy">Instagram <span class="copy-icon">IG</span></button>
+          <button type="button" class="copy-contact" data-copy="01042803573">Phone <span class="copy-icon">TEL</span></button>
+          <button type="button" class="copy-contact" data-copy="https://www.instagram.com/i0xiuy">Instagram URL <span class="copy-icon">↗</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-modal-close aria-label="닫기">×</button>
+      <div class="project-detail">
+        <div>
+          <p class="project-keyword" data-modal-category>Project</p>
+          <h2 id="project-modal-title" data-modal-title>Project title</h2>
+          <div class="project-detail-meta">
+            <p><small>Role</small>UI/UX Design · Visual Direction</p>
+            <p><small>Tools</small>Figma · Photoshop · Illustrator</p>
+            <p><small>Type</small><span data-modal-type>Portfolio Work</span></p>
+            <p><small>Designer</small>Kook Dain</p>
+          </div>
+          <div class="project-detail-text">
+            <p data-modal-summary></p>
+            <p data-modal-process></p>
+            <p data-modal-result></p>
+            <p>사용자의 관점에서 문제를 바라보고, 정보의 흐름과 시각적 완성도가 자연스럽게 연결되도록 정리한 작업입니다.</p>
+          </div>
+        </div>
+        <div class="project-detail-image">
+          <img src="킷켓.png" alt="프로젝트 상세 이미지" data-modal-image>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-toast" role="status" aria-live="polite">복사되었습니다.</div>
+
+  <footer>
+    <p>© 2026 Kook Dain Portfolio</p>
+    <p>UI/UX Design · Portfolio · Micro Responsive Website</p>
+  </footer>
+
+  <script>
+    const revealItems = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.14,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    revealItems.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index * 45, 220)}ms`;
+      observer.observe(item);
+    });
+
+    const orbitSection = document.querySelector('.orbit');
+    if (orbitSection) {
+      const orbitObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            orbitObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.42 });
+      orbitObserver.observe(orbitSection);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const menuLinks = document.querySelectorAll('.category-menu a');
+    menuLinks.forEach((link) => {
+      link.addEventListener('pointermove', (event) => {
+        const rect = link.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+        link.style.transform = `translateX(-10px) skewX(${x * -0.12}deg)`;
+      });
+
+      link.addEventListener('pointerleave', () => {
+        link.style.transform = '';
+      });
+    });
+
+    const workBoard = document.querySelector('.work-board');
+    const viewButtons = document.querySelectorAll('.view-toggle');
+
+    viewButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        workBoard.dataset.view = view;
+        viewButtons.forEach((item) => {
+          item.classList.toggle('is-active', item === button);
+        });
+      });
+    });
+
+    const aboutCards = document.querySelectorAll('.text-card');
+    aboutCards.forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        if (window.matchMedia('(max-width: 720px)').matches) return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-4px) rotateX(${y * -4}deg) rotateY(${x * 5}deg)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    document.querySelectorAll('.project-thumb img').forEach((image) => {
+      image.addEventListener('load', () => {
+        image.closest('.project-thumb').classList.add('is-loaded');
+      });
+    });
+
+    const cursorOrb = document.querySelector('.cursor-orb');
+    const interactiveItems = document.querySelectorAll('a, button, .work-card, .project-thumb, .profile-art');
+
+    window.addEventListener('pointermove', (event) => {
+      cursorOrb.classList.add('is-visible');
+      cursorOrb.style.transform = `translate(${event.clientX - 36}px, ${event.clientY - 36}px)`;
+    });
+
+    window.addEventListener('pointerleave', () => {
+      cursorOrb.classList.remove('is-visible');
+    });
+
+    interactiveItems.forEach((item) => {
+      item.addEventListener('pointerenter', () => cursorOrb.classList.add('is-active'));
+      item.addEventListener('pointerleave', () => cursorOrb.classList.remove('is-active'));
+    });
+
+    const projectModal = document.querySelector('.project-modal');
+    const modalFields = {
+      title: document.querySelector('[data-modal-title]'),
+      category: document.querySelector('[data-modal-category]'),
+      type: document.querySelector('[data-modal-type]'),
+      summary: document.querySelector('[data-modal-summary]'),
+      process: document.querySelector('[data-modal-process]'),
+      result: document.querySelector('[data-modal-result]'),
+      image: document.querySelector('[data-modal-image]')
+    };
+
+    const openModal = (modal) => {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = (modal) => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    const openProject = (card) => {
+      modalFields.title.textContent = card.dataset.title;
+      modalFields.category.textContent = card.dataset.category;
+      modalFields.type.textContent = card.dataset.category;
+      modalFields.summary.textContent = card.dataset.summary;
+      modalFields.process.textContent = card.dataset.process;
+      modalFields.result.textContent = card.dataset.result;
+      modalFields.image.src = card.dataset.image;
+      modalFields.image.alt = `${card.dataset.title} 상세 이미지`;
+      openModal(projectModal);
+    };
+
+    document.querySelectorAll('.work-card').forEach((card) => {
+      card.addEventListener('click', () => openProject(card));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openProject(card);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-modal-close]').forEach((button) => {
+      button.addEventListener('click', () => closeModal(projectModal));
+    });
+
+    document.querySelectorAll('.modal').forEach((modal) => {
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll('.modal.is-open').forEach((modal) => closeModal(modal));
+    });
+
+    const copyToast = document.querySelector('.copy-toast');
+    let toastTimer;
+
+    const showToast = (message) => {
+      copyToast.textContent = message;
+      copyToast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        copyToast.classList.remove('is-visible');
+      }, 1600);
+    };
+
+    const fallbackCopy = (text) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      textarea.remove();
+    };
+
+    document.querySelectorAll('.copy-contact').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const value = button.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch (error) {
+          fallbackCopy(value);
+        }
+        showToast(`${value} 복사되었습니다.`);
+      });
+    });
+  </script>
+</body>
+</html>
